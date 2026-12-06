@@ -36,20 +36,49 @@ export default function EshopView({ onBackToOverview }) {
   const [role, setRole] = useState('Brand Partner');
   const [status, setStatus] = useState('idle'); // idle | submitting | success | error
   const [errorMsg, setErrorMsg] = useState('');
+  const [summary, setSummary] = useState(null);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setStatus('submitting');
     setErrorMsg('');
 
+    const cleanEmail = email.trim();
+    const cleanCompany = company.trim();
+    const entrySummary = {
+      email: cleanEmail,
+      company: cleanCompany || 'Not provided',
+      role,
+    };
+
+    const subject = encodeURIComponent(`LumoraVibe E-Shop Coming Soon Inquiry (${role})`);
+    const body = encodeURIComponent(
+      [
+        'LumoraVibe E-Shop - Early Access / Coming Soon Summary',
+        '------------------------------------------------------',
+        `Email: ${entrySummary.email}`,
+        `Company / Brand: ${entrySummary.company}`,
+        `Role: ${entrySummary.role}`,
+      ].join('\n')
+    );
+
     try {
-      await submitNetlifyForm('waitlist', { email, company, role });
+      await submitNetlifyForm('waitlist', {
+        email: cleanEmail,
+        company: cleanCompany,
+        role,
+      });
+      setSummary(entrySummary);
       setStatus('success');
       setEmail('');
       setCompany('');
+
+      if (typeof window !== 'undefined') {
+        window.location.href = `mailto:cs@lumora-vibe.com?subject=${subject}&body=${body}`;
+      }
     } catch (err) {
       setStatus('error');
-      setErrorMsg(err.message || 'Unable to join waitlist right now.');
+      setErrorMsg(err.message || 'Unable to submit right now.');
     }
   };
 
@@ -82,7 +111,7 @@ export default function EshopView({ onBackToOverview }) {
           <div className="max-w-3xl space-y-5">
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#1A2A3A] text-[#FAF8F5] text-xs font-semibold uppercase tracking-[0.16em]">
               <Sparkles className="w-3.5 h-3.5 text-[#B87333]" />
-              Launching Q1 2027
+              Coming Soon · Q1 2027
             </span>
 
             <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-[#1A2A3A] leading-[1.12]">
@@ -93,35 +122,55 @@ export default function EshopView({ onBackToOverview }) {
             </h1>
 
             <p className="text-base sm:text-lg text-[#4A5568] leading-relaxed">
-              Our curated digital storefront is launching in Q1 2027—connecting global citizens and
-              wholesale buyers directly with compliant, high-demand international consumer brands
-              accelerated through our Hong Kong free-trade hub.
+              Our curated digital storefront is coming soon (scheduled for Q1 2027)—connecting
+              global shoppers and wholesale buyers directly with curated international brands and
+              cross-border fulfillment through Hong Kong.
             </p>
           </div>
 
-          {/* Waitlist Form */}
+          {/* Waitlist / Inquiry Form */}
           <div className="mt-10 pt-8 border-t border-[#B87333]/20">
-            {status === 'success' ? (
-              <div className="rounded-2xl bg-[#F3ECE4] border border-[#B87333]/30 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div className="flex items-start gap-4">
-                  <div className="w-11 h-11 rounded-full bg-[#1A2A3A] text-[#B87333] flex items-center justify-center shrink-0">
-                    <CheckCircle2 className="w-6 h-6" />
+            {status === 'success' && summary ? (
+              <div className="rounded-2xl bg-[#F3ECE4] border border-[#B87333]/30 p-6 sm:p-8 space-y-5">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div className="flex items-start gap-4">
+                    <div className="w-11 h-11 rounded-full bg-[#1A2A3A] text-[#B87333] flex items-center justify-center shrink-0">
+                      <CheckCircle2 className="w-6 h-6" />
+                    </div>
+                    <div>
+                      <h2 className="text-lg font-bold text-[#1A2A3A]">Submission Summary</h2>
+                      <p className="text-sm text-[#4A5568] mt-1">
+                        Your details have been recorded and prepared for{' '}
+                        <a
+                          href="mailto:cs@lumora-vibe.com"
+                          className="font-semibold text-[#9A5B2A] hover:underline"
+                        >
+                          cs@lumora-vibe.com
+                        </a>
+                        .
+                      </p>
+                    </div>
                   </div>
-                  <div>
-                    <h2 className="text-lg font-bold text-[#1A2A3A]">You&apos;re on the Q1 2027 Priority List</h2>
-                    <p className="text-sm text-[#4A5568] mt-1">
-                      We&apos;ll notify you ahead of launch with early catalog access and onboarding
-                      invitations.
-                    </p>
-                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setStatus('idle')}
+                    className="self-start sm:self-center px-4 py-2 rounded-full bg-white text-xs font-semibold text-[#1A2A3A] border border-[#B87333]/25 hover:bg-[#FAF8F5]"
+                  >
+                    Submit Another
+                  </button>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => setStatus('idle')}
-                  className="self-start sm:self-center px-4 py-2 rounded-full bg-white text-xs font-semibold text-[#1A2A3A] border border-[#B87333]/25 hover:bg-[#FAF8F5]"
-                >
-                  Add Another Email
-                </button>
+
+                <div className="rounded-xl bg-white/90 border border-[#B87333]/20 p-4 text-sm text-[#1A2A3A] space-y-1.5">
+                  <p>
+                    <span className="font-semibold">Email:</span> {summary.email}
+                  </p>
+                  <p>
+                    <span className="font-semibold">Company / Brand:</span> {summary.company}
+                  </p>
+                  <p>
+                    <span className="font-semibold">Interest Role:</span> {summary.role}
+                  </p>
+                </div>
               </div>
             ) : (
               <form
@@ -220,7 +269,7 @@ export default function EshopView({ onBackToOverview }) {
                     className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#1A2A3A] text-[#FAF8F5] text-sm font-semibold hover:bg-[#253A50] disabled:opacity-60 shadow-editorial transition-all duration-300"
                   >
                     <Sparkles className="w-4 h-4 text-[#B87333]" />
-                    <span>{status === 'submitting' ? 'Joining...' : 'Join Q1 2027 Waitlist'}</span>
+                    <span>{status === 'submitting' ? 'Submitting...' : 'Submit'}</span>
                   </button>
                 </div>
               </form>
