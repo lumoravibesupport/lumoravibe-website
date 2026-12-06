@@ -95,7 +95,7 @@ export default function Navbar({ viewMode, onChangeView, onNavigateSection }) {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#B87333] opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-[#9A5B2A]" />
               </span>
-              <span>E-Shop (Q1 2027)</span>
+              <span>E-Shop: Coming Soon</span>
               <Sparkles className="w-3.5 h-3.5 text-[#B87333] transition-transform duration-300 group-hover:rotate-12" />
             </button>
           )}
