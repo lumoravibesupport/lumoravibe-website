@@ -38,28 +38,29 @@ export default function Hero() {
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          {/* Left Column (6 cols): Headline, Updated Copy & 2 Styled Boxes */}
+          {/* Left Column (6 cols): Headline, Bold Intro Paragraph & 2 Styled Boxes */}
           <div className="lg:col-span-6 space-y-6">
             <div className="space-y-4">
-              <h1 className="text-4xl sm:text-5xl xl:text-[3.35rem] font-bold tracking-tight leading-[1.08] text-[#1A2A3A]">
+              <h1 className="text-4xl sm:text-5xl xl:text-[3.35rem] font-bold tracking-tight leading-[1.15] text-[#1A2A3A]">
                 Elevating Commerce.{' '}
-                <span className="block text-bronze-gradient">Connecting Globally.</span>
+                <span className="block pb-2 leading-[1.2] text-bronze-gradient">
+                  Connecting Globally.
+                </span>
               </h1>
 
               <div className="space-y-4 text-sm sm:text-base text-[#4A5568] leading-relaxed">
-                <p>
-                  <strong className="font-semibold text-[#1A2A3A]">LumoraVibe</strong> is a
-                  modern, agile, and forward-looking commerce connector. Headquartered in the
-                  premier international free-trade hub of Hong Kong, we bridge the gap between
-                  emerging, innovative consumer brands and high-value global marketplaces.
+                <p className="font-semibold text-[#1A2A3A]">
+                  LumoraVibe is a modern, agile, and forward-looking commerce connector.
+                  Headquartered in the premier international free-trade hub of Hong Kong, we bridge
+                  the gap between emerging, innovative consumer brands and high-value global
+                  marketplaces.
                 </p>
                 <p>
                   Today&apos;s shoppers are global citizens demanding unparalleled experiences,
                   exceptional value, and seamless access to international innovations. Recognizing
-                  this rapid evolution in consumer behavior,{' '}
-                  <strong className="font-semibold text-[#1A2A3A]">LumoraVibe</strong> provides the
-                  strategic guidance, logistical power, and market placement required to make
-                  boundaryless trade a reality.
+                  this rapid evolution in consumer behavior, LumoraVibe provides the strategic
+                  guidance, logistical power, and market placement required to make boundaryless
+                  trade a reality.
                 </p>
               </div>
             </div>
