@@ -37,16 +37,16 @@ export default function Hero() {
       />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-12 gap-8 xl:gap-12 items-start">
-          {/* Left Column: Headline, Updated Copy & 2 Styled Boxes */}
-          <div className="lg:col-span-7 space-y-6">
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          {/* Left Column (6 cols): Headline, Updated Copy & 2 Styled Boxes */}
+          <div className="lg:col-span-6 space-y-6">
             <div className="space-y-4">
-              <h1 className="text-4xl sm:text-5xl xl:text-[3.25rem] font-bold tracking-tight leading-[1.1] text-[#1A2A3A]">
+              <h1 className="text-4xl sm:text-5xl xl:text-[3.35rem] font-bold tracking-tight leading-[1.08] text-[#1A2A3A]">
                 Elevating Commerce.{' '}
                 <span className="block text-bronze-gradient">Connecting Globally.</span>
               </h1>
 
-              <div className="space-y-4 text-sm sm:text-base text-[#4A5568] leading-relaxed max-w-xl">
+              <div className="space-y-4 text-sm sm:text-base text-[#4A5568] leading-relaxed">
                 <p>
                   <strong className="font-semibold text-[#1A2A3A]">LumoraVibe</strong> is a
                   modern, agile, and forward-looking commerce connector. Headquartered in the
@@ -56,9 +56,10 @@ export default function Hero() {
                 <p>
                   Today&apos;s shoppers are global citizens demanding unparalleled experiences,
                   exceptional value, and seamless access to international innovations. Recognizing
-                  this rapid evolution in consumer behavior, LumoraVibe</strong> provides the strategic
-                  guidance, logistical power, and market placement required to make boundaryless
-                  trade a reality.
+                  this rapid evolution in consumer behavior,{' '}
+                  <strong className="font-semibold text-[#1A2A3A]">LumoraVibe</strong> provides the
+                  strategic guidance, logistical power, and market placement required to make
+                  boundaryless trade a reality.
                 </p>
               </div>
             </div>
@@ -81,13 +82,13 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Right Column: Clean Hero Photo Only */}
-          <div className="lg:col-span-6 relative lg:mt-1">
+          {/* Right Column (6 cols): Clean Hero Photo Aligned at Top */}
+          <div className="lg:col-span-6 relative">
             <div className="relative rounded-3xl overflow-hidden shadow-editorial border border-[#B87333]/20 bg-[#F3ECE4]">
               <img
                 src="/images/hero-commerce.jpg"
                 alt="Global trade partnership handshake illuminated by copper world network lines"
-                className="w-full h-[430px] sm:h-[540px] object-cover object-center transition-transform duration-700 hover:scale-[1.02]"
+                className="w-full h-[460px] sm:h-[560px] object-cover object-center transition-transform duration-700 hover:scale-[1.02]"
               />
             </div>
           </div>
