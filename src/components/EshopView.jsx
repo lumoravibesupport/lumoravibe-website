@@ -2,33 +2,9 @@ import React, { useState } from 'react';
 import {
   ArrowLeft,
   CheckCircle2,
-  Globe2,
-  PackageCheck,
-  ShieldCheck,
   Sparkles,
 } from 'lucide-react';
 import { submitNetlifyForm } from '../utils/netlifyForms';
-
-const PREVIEW_HIGHLIGHTS = [
-  {
-    icon: Globe2,
-    title: 'Curated International Brands',
-    description:
-      'Direct access to emerging consumer innovations spanning Lifestyle, Tech, Wellness, and F&B.',
-  },
-  {
-    icon: ShieldCheck,
-    title: 'Pre-Verified Compliance',
-    description:
-      'Every listed SKU undergoes regional certification, ingredient review, and bilingual labeling checks.',
-  },
-  {
-    icon: PackageCheck,
-    title: 'Hong Kong Gateway Fulfillment',
-    description:
-      'High-velocity dispatch powered by our agile logistics partner ecosystem for B2B and D2C orders.',
-  },
-];
 
 export default function EshopView({ onBackToOverview }) {
   const [email, setEmail] = useState('');
@@ -275,25 +251,6 @@ export default function EshopView({ onBackToOverview }) {
               </form>
             )}
           </div>
-        </div>
-
-        {/* 3 Preview Pillars */}
-        <div className="grid md:grid-cols-3 gap-6">
-          {PREVIEW_HIGHLIGHTS.map((item) => {
-            const Icon = item.icon;
-            return (
-              <div
-                key={item.title}
-                className="sand-card rounded-3xl p-6 sm:p-7 space-y-3 hover:bg-white transition-all duration-300"
-              >
-                <div className="w-11 h-11 rounded-2xl bg-[#1A2A3A] text-[#B87333] flex items-center justify-center">
-                  <Icon className="w-5 h-5" />
-                </div>
-                <h3 className="text-lg font-bold text-[#1A2A3A]">{item.title}</h3>
-                <p className="text-sm text-[#4A5568] leading-relaxed">{item.description}</p>
-              </div>
-            );
-          })}
         </div>
       </div>
     </main>
