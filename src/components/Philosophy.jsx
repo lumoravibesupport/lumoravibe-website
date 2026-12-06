@@ -112,25 +112,20 @@ export default function Philosophy() {
 
         {/* Boundaryless Commerce Banner */}
         <Reveal delay={180}>
-          <div className="mt-8 rounded-3xl bg-[#1A2A3A] text-[#FAF8F5] p-6 sm:p-8 lg:px-10 shadow-editorial relative overflow-hidden">
+          <div className="mt-8 rounded-3xl bg-[#1A2A3A] text-[#FAF8F5] p-7 sm:p-9 lg:px-10 shadow-editorial relative overflow-hidden">
             <div
               aria-hidden="true"
               className="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-[#B87333]/20 blur-2xl"
             />
-            <div className="relative flex flex-col md:flex-row md:items-center justify-between gap-4">
-              <div className="space-y-1.5 max-w-4xl">
-                <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#B87333]">
-                  <Compass className="w-4 h-4" />
-                  <span>Boundaryless Commerce</span>
-                </div>
-                <p className="text-sm sm:text-base text-[#FAF8F5]/90 leading-relaxed">
-                  By combining institutional trade insight with modern digital agility, we create
-                  transparent, resilient distribution paths for ambitious consumer brands.
-                </p>
+            <div className="relative space-y-2.5 max-w-4xl">
+              <div className="inline-flex items-center gap-3 text-2xl sm:text-3xl font-bold uppercase tracking-[0.06em] text-[#B87333]">
+                <Compass className="w-7 h-7 shrink-0" />
+                <span>Boundaryless Commerce</span>
               </div>
-              <span className="inline-flex items-center self-start md:self-center px-4 py-2 rounded-full bg-white/10 border border-[#B87333]/35 text-xs font-semibold tracking-wide text-[#FAF8F5] shrink-0">
-                Insight + Agility
-              </span>
+              <p className="text-sm sm:text-base text-[#FAF8F5]/90 leading-relaxed">
+                By combining institutional trade insight with modern digital agility, we create
+                transparent, resilient distribution paths for ambitious consumer brands.
+              </p>
             </div>
           </div>
         </Reveal>
