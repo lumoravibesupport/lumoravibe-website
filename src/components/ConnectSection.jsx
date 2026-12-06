@@ -290,4 +290,75 @@ export default function ConnectSection() {
                           value={formData.email}
                           onChange={handleChange}
                           placeholder="you@company.com"
-                          className="w-full px-4 py-
+                          className="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-[#B87333]/25 text-sm text-[#1A2A3A] placeholder:text-[#4A5568]/50 focus:outline-none focus:border-[#9A5B2A] focus:ring-2 focus:ring-[#B87333]/20 transition-all"
+                        />
+                      </div>
+
+                      <div className="space-y-1.5">
+                        <label
+                          htmlFor="connect-type"
+                          className="block text-xs font-semibold text-[#1A2A3A]"
+                        >
+                          Partnership Track
+                        </label>
+                        <select
+                          id="connect-type"
+                          name="inquiryType"
+                          value={formData.inquiryType}
+                          onChange={handleChange}
+                          className="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-[#B87333]/25 text-sm text-[#1A2A3A] focus:outline-none focus:border-[#9A5B2A] focus:ring-2 focus:ring-[#B87333]/20 transition-all"
+                        >
+                          <option value="Brand Partner Expansion">Brand Partner Expansion</option>
+                          <option value="Buyer & Channel Sourcing">Buyer &amp; Channel Sourcing</option>
+                          <option value="Logistics & Broker Ecosystem">
+                            Logistics &amp; Broker Ecosystem
+                          </option>
+                          <option value="General Inquiry">General Inquiry</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label
+                        htmlFor="connect-message"
+                        className="block text-xs font-semibold text-[#1A2A3A]"
+                      >
+                        Project &amp; Market Details *
+                      </label>
+                      <textarea
+                        id="connect-message"
+                        name="message"
+                        rows={4}
+                        required
+                        value={formData.message}
+                        onChange={handleChange}
+                        placeholder="Tell us about your product category, target markets, or sourcing needs..."
+                        className="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-[#B87333]/25 text-sm text-[#1A2A3A] placeholder:text-[#4A5568]/50 focus:outline-none focus:border-[#9A5B2A] focus:ring-2 focus:ring-[#B87333]/20 transition-all resize-none"
+                      />
+                    </div>
+
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+                      <span className="inline-flex items-center gap-2 text-xs text-[#4A5568]">
+                        <ShieldCheck className="w-4 h-4 text-[#B87333]" />
+                        Direct to cs@lumora-vibe.com · Response guaranteed.
+                      </span>
+
+                      <button
+                        type="submit"
+                        disabled={status === 'submitting'}
+                        className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#1A2A3A] text-[#FAF8F5] text-sm font-semibold hover:bg-[#253A50] disabled:opacity-60 shadow-editorial transition-all duration-300 group"
+                      >
+                        <span>{status === 'submitting' ? 'Sending...' : 'Submit Inquiry'}</span>
+                        <Send className="w-4 h-4 text-[#B87333] transition-transform duration-300 group-hover:translate-x-0.5" />
+                      </button>
+                    </div>
+                  </form>
+                )}
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
