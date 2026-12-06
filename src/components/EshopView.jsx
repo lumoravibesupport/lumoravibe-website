@@ -98,7 +98,7 @@ export default function EshopView({ onBackToOverview }) {
             </h1>
 
             <p className="text-base sm:text-lg text-[#4A5568] leading-relaxed">
-              Our curated digital storefront is coming soon (scheduled for Q1 2027)—connecting
+              Our curated digital storefront is coming soon  —connecting
               global shoppers and wholesale buyers directly with curated international brands and
               cross-border fulfillment through Hong Kong.
             </p>
