@@ -290,27 +290,4 @@ export default function ConnectSection() {
                           value={formData.email}
                           onChange={handleChange}
                           placeholder="you@company.com"
-                          className="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-[#B87333]/25 text-sm text-[#1A2A3A] placeholder:text-[#4A5568]/50 focus:outline-none focus:border-[#9A5B2A] focus:ring-2 focus:ring-[#B87333]/20 transition-all"
-                        />
-                      </div>
-
-                      <div className="space-y-1.5">
-                        <label
-                          htmlFor="connect-type"
-                          className="block text-xs font-semibold text-[#1A2A3A]"
-                        >
-                          Partnership Track
-                        </label>
-                        <select
-                          id="connect-type"
-                          name="inquiryType"
-                          value={formData.inquiryType}
-                          onChange={handleChange}
-                          className="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-[#B87333]/25 text-sm text-[#1A2A3A] focus:outline-none focus:border-[#9A5B2A] focus:ring-2 focus:ring-[#B87333]/20 transition-all"
-                        >
-                          <option value="Brand Partner Expansion">Brand Partner Expansion</option>
-                          <option value="Buyer & Channel Sourcing">Buyer &amp; Channel Sourcing</option>
-                          <option value="Logistics & Broker Ecosystem">
-                            Logistics &amp; Broker Ecosystem
-                          </option>
-                          <option value="General Inquiry">
+                          className="w-full px-4 py-
