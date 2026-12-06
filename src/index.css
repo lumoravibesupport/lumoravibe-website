@@ -1,94 +1,52 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LumoraVibe International | Elevating Commerce. Connecting Globally.</title>
+    <meta
+      name="description"
+      content="Headquartered in Hong Kong's premier international free-trade hub, LumoraVibe connects emerging consumer brands with high-value global marketplaces."
+    />
+    <meta property="og:title" content="LumoraVibe International | Elevating Commerce. Connecting Globally." />
+    <meta
+      property="og:description"
+      content="Agile global commerce connector providing strategic guidance, partner-led distribution, and cross-border compliance from Hong Kong."
+    />
+    <meta property="og:url" content="https://www.lumora-vibe.com" />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[#FAF8F5] text-[#1A2A3A] antialiased selection:bg-[#B87333]/20 selection:text-[#1A2A3A]">
+    <div id="root"></div>
 
-@layer base {
-  html {
-    scroll-behavior: smooth;
-    background-color: #FAF8F5;
-    color: #1A2A3A;
-  }
+    <!-- Static forms for Netlify build-time form detection -->
+    <div style="display: none;" aria-hidden="true">
+      <form name="connect" method="POST" data-netlify="true" netlify netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="connect" />
+        <input type="text" name="bot-field" />
+        <input type="text" name="name" />
+        <input type="text" name="company" />
+        <input type="email" name="email" />
+        <input type="text" name="inquiryType" />
+        <textarea name="message"></textarea>
+      </form>
 
-  body {
-    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
-    overflow-x: hidden;
-  }
-}
+      <form name="waitlist" method="POST" data-netlify="true" netlify netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="waitlist" />
+        <input type="text" name="bot-field" />
+        <input type="email" name="email" />
+        <input type="text" name="role" />
+        <input type="text" name="company" />
+      </form>
+    </div>
 
-/* Editorial Glass & Soft Glow Surfaces */
-.glass-panel {
-  background: rgba(255, 255, 255, 0.72);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(184, 115, 51, 0.16);
-}
-
-.sand-card {
-  background: linear-gradient(145deg, rgba(243, 236, 228, 0.92), rgba(250, 248, 245, 0.85));
-  border: 1px solid rgba(184, 115, 51, 0.14);
-}
-
-.glow-border {
-  position: relative;
-}
-
-.glow-border::before {
-  content: '';
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(135deg, rgba(184, 115, 51, 0.45), rgba(26, 42, 58, 0.08), rgba(154, 91, 42, 0.35));
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
-}
-
-/* Scroll-reveal fade & lift */
-.reveal {
-  opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Smooth FAQ accordion using CSS grid rows */
-.accordion-content {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 0.38s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.accordion-content.is-open {
-  grid-template-rows: 1fr;
-}
-
-.accordion-inner {
-  overflow: hidden;
-}
-
-/* Subtle metallic text gradient for highlights */
-.text-bronze-gradient {
-  background: linear-gradient(120deg, #9A5B2A 0%, #B87333 50%, #7C441B 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-  .animate-float-slow,
-  .animate-float-delayed,
-  .animate-pulse-soft {
-    animation: none;
-  }
-}
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
