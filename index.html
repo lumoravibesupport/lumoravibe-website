@@ -24,22 +24,29 @@
     />
   </head>
   <body class="bg-[#FAF8F5] text-[#1A2A3A] antialiased selection:bg-[#B87333]/20 selection:text-[#1A2A3A]">
-    <!-- Hidden static forms for Netlify build-time form detection -->
-    <form name="connect" data-netlify="true" netlify-honeypot="bot-field" hidden>
-      <input type="text" name="name" />
-      <input type="text" name="company" />
-      <input type="email" name="email" />
-      <input type="text" name="inquiryType" />
-      <textarea name="message"></textarea>
-    </form>
-
-    <form name="waitlist" data-netlify="true" netlify-honeypot="bot-field" hidden>
-      <input type="email" name="email" />
-      <input type="text" name="role" />
-      <input type="text" name="company" />
-    </form>
-
     <div id="root"></div>
+
+    <!-- Hidden static forms for Netlify build-time form detection -->
+    <div style="display: none;" aria-hidden="true">
+      <form name="connect" method="POST" data-netlify="true" netlify netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="connect" />
+        <input type="text" name="bot-field" />
+        <input type="text" name="name" />
+        <input type="text" name="company" />
+        <input type="email" name="email" />
+        <input type="text" name="inquiryType" />
+        <textarea name="message"></textarea>
+      </form>
+
+      <form name="waitlist" method="POST" data-netlify="true" netlify netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="waitlist" />
+        <input type="text" name="bot-field" />
+        <input type="email" name="email" />
+        <input type="text" name="role" />
+        <input type="text" name="company" />
+      </form>
+    </div>
+
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
