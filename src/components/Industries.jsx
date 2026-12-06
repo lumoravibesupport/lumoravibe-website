@@ -1,183 +1,82 @@
-import React, { useState } from 'react';
-import {
-  ArrowRight,
-  CheckCircle2,
-  Coffee,
-  HeartHandshake,
-  Home,
-  ShieldCheck,
-  ShoppingBag,
-  Smartphone,
-} from 'lucide-react';
-import { INDUSTRIES } from '../data/siteContent';
-import { Reveal } from '../hooks/useReveal';
-
-const INDUSTRY_ICONS = {
-  'consumer-goods': ShoppingBag,
-  'food-beverage': Coffee,
-  'lifestyle-home': Home,
-  'electronics-tech': Smartphone,
-  'health-wellness': HeartHandshake,
-};
-
-export default function Industries({ onNavigateConnect }) {
-  const [selectedId, setSelectedId] = useState(INDUSTRIES[0].id);
-
-  const selectedIndustry = INDUSTRIES.find((ind) => ind.id === selectedId) || INDUSTRIES[0];
-  const SelectedIcon = INDUSTRY_ICONS[selectedIndustry.id] || ShoppingBag;
-
-  return (
-    <section id="industries" className="py-20 sm:py-28 bg-[#F3ECE4]/55 border-y border-[#B87333]/15">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <Reveal>
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
-            <div className="max-w-2xl space-y-3">
-              <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#9A5B2A]">
-                Sector Focus
-              </span>
-              <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight text-[#1A2A3A]">
-                Core Industries We Serve
-              </h2>
-              <p className="text-base sm:text-lg text-[#4A5568] leading-relaxed">
-                Explore how LumoraVibe adapts regulatory compliance, channel strategy, and
-                cross-border fulfillment across five high-velocity consumer categories.
-              </p>
-            </div>
-
-            {/* Quick Mobile/Desktop Filter Pills */}
-            <div className="flex flex-wrap gap-2" role="tablist" aria-label="Industry categories">
-              {INDUSTRIES.map((ind) => {
-                const active = ind.id === selectedId;
-                return (
-                  <button
-                    key={ind.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    onClick={() => setSelectedId(ind.id)}
-                    className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 ${
-                      active
-                        ? 'bg-[#1A2A3A] text-[#FAF8F5] shadow-sm'
-                        : 'bg-white/80 text-[#4A5568] border border-[#B87333]/20 hover:text-[#1A2A3A]'
-                    }`}
-                  >
-                    {ind.shortName}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        </Reveal>
-
-        <div className="grid lg:grid-cols-12 gap-8 items-start">
-          {/* Left Column: Clickable 5-Industry Showcase List (Deck Page 7 structure) */}
-          <div className="lg:col-span-6 space-y-3.5">
-            {INDUSTRIES.map((ind, idx) => {
-              const Icon = INDUSTRY_ICONS[ind.id] || ShoppingBag;
-              const isSelected = ind.id === selectedId;
-
-              return (
-                <Reveal key={ind.id} delay={idx * 55}>
-                  <button
-                    type="button"
-                    onClick={() => setSelectedId(ind.id)}
-                    className={`w-full text-left rounded-2xl p-4 sm:p-5 flex items-center gap-4 transition-all duration-300 group ${
-                      isSelected
-                        ? 'bg-white border-2 border-[#B87333] shadow-editorial translate-x-1'
-                        : 'bg-[#FAF8F5]/85 border border-[#B87333]/15 hover:bg-white hover:border-[#B87333]/40'
-                    }`}
-                  >
-                    <div
-                      className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 transition-colors duration-300 ${
-                        isSelected
-                          ? 'bg-[#1A2A3A] text-[#B87333]'
-                          : 'bg-[#F3ECE4] text-[#9A5B2A] group-hover:bg-[#1A2A3A] group-hover:text-[#B87333]'
-                      }`}
-                    >
-                      <Icon className="w-6 h-6" />
-                    </div>
-
-                    <div className="flex-1 min-w-0">
-                      <h3 className="text-base sm:text-lg font-bold text-[#1A2A3A] truncate">
-                        {ind.title}
-                      </h3>
-                      <p className="text-xs text-[#4A5568] mt-0.5 line-clamp-1">{ind.summary}</p>
-                    </div>
-
-                    <ArrowRight
-                      className={`w-4 h-4 shrink-0 transition-transform duration-300 ${
-                        isSelected
-                          ? 'text-[#B87333] translate-x-0.5'
-                          : 'text-[#4A5568]/40 group-hover:translate-x-0.5'
-                      }`}
-                    />
-                  </button>
-                </Reveal>
-              );
-            })}
-          </div>
-
-          {/* Right Column: Selected Industry Interactive Detail Dossier */}
-          <div className="lg:col-span-6">
-            <div className="glass-panel rounded-3xl p-7 sm:p-9 shadow-editorial border border-[#B87333]/25 space-y-6">
-              <div className="flex items-start justify-between gap-4">
-                <div className="flex items-center gap-4">
-                  <div className="w-14 h-14 rounded-2xl bg-[#1A2A3A] text-[#B87333] flex items-center justify-center shrink-0">
-                    <SelectedIcon className="w-7 h-7" />
-                  </div>
-                  <div>
-                    <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#9A5B2A]">
-                      Category Brief
-                    </p>
-                    <h3 className="text-2xl font-bold text-[#1A2A3A]">{selectedIndustry.title}</h3>
-                  </div>
-                </div>
-              </div>
-
-              <p className="text-sm sm:text-base text-[#4A5568] leading-relaxed">
-                {selectedIndustry.summary}
-              </p>
-
-              <div className="space-y-3 pt-2">
-                <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#1A2A3A]">
-                  Commercial & Distribution Pathways
-                </p>
-                <ul className="space-y-2.5">
-                  {selectedIndustry.capabilities.map((cap) => (
-                    <li key={cap} className="flex items-start gap-2.5 text-sm text-[#1A2A3A]">
-                      <CheckCircle2 className="w-4 h-4 text-[#B87333] shrink-0 mt-0.5" />
-                      <span>{cap}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="rounded-2xl bg-[#F3ECE4] border border-[#B87333]/20 p-4 flex items-start gap-3">
-                <ShieldCheck className="w-5 h-5 text-[#9A5B2A] shrink-0 mt-0.5" />
-                <div>
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#9A5B2A]">
-                    Pre-Export Compliance Focus
-                  </p>
-                  <p className="text-xs sm:text-sm text-[#1A2A3A] mt-0.5">
-                    {selectedIndustry.complianceNote}
-                  </p>
-                </div>
-              </div>
-
-              <div className="pt-2 flex justify-end">
-                <button
-                  type="button"
-                  onClick={onNavigateConnect}
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#9A5B2A] hover:text-[#1A2A3A] transition-colors group"
-                >
-                  <span>Inquire about {selectedIndustry.shortName} placement</span>
-                  <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
+export const INDUSTRIES = [
+  {
+    id: 'consumer-goods',
+    shortName: 'Consumer Goods',
+    title: 'Consumer Goods & General Retail',
+    summary:
+      'Fast-moving everyday innovations and high-rotation lifestyle staples engineered for multi-market retail shelves and modern e-commerce.',
+    capabilities: [
+      'Retail planogram & key-account onboarding',
+      'Dynamic multi-currency wholesale pricing',
+      'High-volume replenishment via Hong Kong consolidation',
+    ],
+    complianceNote:
+      'Pre-Export Compliance: Partner for Packaging adaptation, Barcode & Labelling & Regulation Advice.',
+    supportScopeNote:
+      'Paid support, reminders, and specialist introductions only; brand owners/importers retain full regulatory responsibility.',
+  },
+  {
+    id: 'food-beverage',
+    shortName: 'Food & Beverage',
+    title: 'Food & Beverage',
+    summary:
+      'Ambient snacks, specialty beverages, and packaged grocery items positioned for cross-border retail channels and wholesale distribution.',
+    capabilities: [
+      'Retail planogram & key-account onboarding',
+      'Dynamic multi-currency wholesale pricing',
+      'High-volume replenishment via Hong Kong consolidation',
+    ],
+    complianceNote:
+      'Pre-Export Compliance: Partner for Packaging adaptation, Barcode & Labelling & Regulation Advice.',
+    supportScopeNote:
+      'Paid support, reminders, and specialist introductions only; brand owners/importers retain full regulatory responsibility.',
+  },
+  {
+    id: 'lifestyle-home',
+    shortName: 'Lifestyle & Household',
+    title: 'Lifestyle and Household',
+    summary:
+      'Everyday home, living, and household items tailored for retail assortment alignment and efficient regional fulfillment.',
+    capabilities: [
+      'Retail planogram & key-account onboarding',
+      'Dynamic multi-currency wholesale pricing',
+      'High-volume replenishment via Hong Kong consolidation',
+    ],
+    complianceNote:
+      'Pre-Export Compliance: Partner for Material safety standards, eco-labeling verification, and retail-ready bilingual tags.',
+    supportScopeNote:
+      'Paid support, reminders, and specialist introductions only; brand owners/importers retain full regulatory responsibility.',
+  },
+  {
+    id: 'electronics-tech',
+    shortName: 'Electronics',
+    title: 'Electronics',
+    summary:
+      'Connected accessories, compact consumer devices, and hardware essentials prepared for cross-border trade and retail distribution.',
+    capabilities: [
+      'Retail planogram & key-account onboarding',
+      'Dynamic multi-currency wholesale pricing',
+      'High-volume replenishment via Hong Kong consolidation',
+    ],
+    complianceNote:
+      'Pre-Export Compliance: Partner for Electrical safety certifications and battery transport protocols.',
+    supportScopeNote:
+      'Paid support, reminders, and specialist introductions only; brand owners/importers retain full regulatory responsibility.',
+  },
+  {
+    id: 'health-wellness',
+    shortName: 'Health & Wellness',
+    title: 'Health and Wellness',
+    summary:
+      'Everyday wellness, nutrition, and personal care offerings structured for compliant market entry and retail channel support.',
+    capabilities: [
+      'Retail planogram & key-account onboarding',
+      'Dynamic multi-currency wholesale pricing',
+      'High-volume replenishment via Hong Kong consolidation',
+    ],
+    complianceNote:
+      'Pre-Export Compliance: partner for Formulation/ingredient screening, cosmetic/supplement registration, and bilingual claims review.',
+    supportScopeNote:
+      'Paid support, reminders, and specialist introductions only; brand owners/importers retain full regulatory responsibility.',
+  },
+];
