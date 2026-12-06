@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { ArrowUpRight, Compass, Sparkles, Sun, Zap } from 'lucide-react';
 import { PHILOSOPHY_PILLARS } from '../data/siteContent';
 import { Reveal } from '../hooks/useReveal';
-import { LumoraWordmark } from './LumoraLogo';
 
 export default function Philosophy() {
   const [activePillar, setActivePillar] = useState('lumora');
@@ -11,15 +10,15 @@ export default function Philosophy() {
     <section id="philosophy" className="py-20 sm:py-28 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal>
-          <div className="max-w-3xl mx-auto text-center space-y-4">
+          <div className="max-w-4xl text-left space-y-4">
             <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#9A5B2A]">
               <Sparkles className="w-3.5 h-3.5" />
               Our Philosophy
             </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight text-[#1A2A3A]">
+            <h2 className="text-3xl sm:text-4xl xl:text-[2.65rem] font-bold tracking-tight text-[#1A2A3A] sm:whitespace-nowrap">
               Illuminating Trade. Engineered for Speed.
             </h2>
-            <p className="text-base sm:text-lg text-[#4A5568] leading-relaxed">
+            <p className="text-base sm:text-[17px] text-[#4A5568] leading-relaxed max-w-4xl">
               Our identity defines our commitment: illuminating international trade corridors while
               maintaining the speed, adaptability, and collaborative power required in modern global
               retail.
@@ -27,7 +26,7 @@ export default function Philosophy() {
           </div>
         </Reveal>
 
-        {/* Centerpiece Copper Ring Wordmark (Deck Page 3 homage) */}
+        {/* Centerpiece Round Logo (Philosophy page only) */}
         <Reveal delay={100}>
           <div className="my-12 sm:my-16 flex justify-center">
             <div className="relative group flex items-center justify-center">
@@ -40,17 +39,17 @@ export default function Philosophy() {
                 }`}
               />
               <div
-                className={`relative w-56 h-56 sm:w-72 sm:h-72 rounded-full flex flex-col items-center justify-center bg-[#FAF8F5]/90 backdrop-blur-md border-[3px] transition-all duration-500 shadow-editorial ${
+                className={`relative w-60 h-60 sm:w-72 sm:h-72 rounded-full overflow-hidden flex items-center justify-center bg-[#FAF8F5] border-[3px] transition-all duration-500 shadow-editorial ${
                   activePillar === 'lumora'
                     ? 'border-[#B87333] shadow-bronze-glow'
                     : 'border-[#9A5B2A]'
                 }`}
               >
-                <div className="absolute inset-2.5 rounded-full border border-[#B87333]/25 pointer-events-none" />
-                <LumoraWordmark size="lg" />
-                <span className="mt-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#4A5568]">
-                  {activePillar === 'lumora' ? 'LUMORA · The Light' : 'VIBE · The Ecosystem'}
-                </span>
+                <img
+                  src="/images/roundlogo.jpeg"
+                  alt="LumoraVibe round medallion logo"
+                  className="w-full h-full object-cover object-center"
+                />
               </div>
             </div>
           </div>
@@ -86,9 +85,6 @@ export default function Philosophy() {
                         <Icon className="w-6 h-6" />
                       </div>
                       <div>
-                        <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#9A5B2A]">
-                          {pillar.code}
-                        </p>
                         <h3 className="text-xl sm:text-2xl font-bold text-[#1A2A3A]">
                           {pillar.code} · {pillar.subtitle}
                         </h3>
