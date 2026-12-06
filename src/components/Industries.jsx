@@ -22,15 +22,15 @@ const INDUSTRY_ICONS = {
 
 const COMPLIANCE_TEXT = {
   'consumer-goods':
-    'Pre-Export Compliance: Partner for Packaging adaptation, Barcode & Labelling & Regulation Advice.',
+    'Pre-Export Compliance Reminders: Packaging adaptation, Barcode & Labelling & Regulation Advice.',
   'food-beverage':
-    'Pre-Export Compliance: Partner for Packaging adaptation, Barcode & Labelling & Regulation Advice.',
+    'Pre-Export Compliance Reminders: Packaging adaptation, Barcode & Labelling & Regulation Advice.',
   'lifestyle-home':
-    'Pre-Export Compliance: Partner for Material safety standards, eco-labeling verification, and retail-ready bilingual tags.',
+    'Pre-Export Compliance Reminders: Material safety standards, eco-labeling verification, and retail-ready bilingual tags.',
   'electronics-tech':
-    'Pre-Export Compliance: Partner for Electrical safety certifications and battery transport protocols.',
+    'Pre-Export Compliance Reminders: Electrical safety certifications and battery transport protocols.',
   'health-wellness':
-    'Pre-Export Compliance: partner for Formulation/ingredient screening, cosmetic/supplement registration, and bilingual claims review.',
+    'Pre-Export Compliance Reminders: Formulation/ingredient screening, cosmetic/supplement registration, and bilingual claims review.',
 };
 
 export default function Industries({ onNavigateConnect }) {
