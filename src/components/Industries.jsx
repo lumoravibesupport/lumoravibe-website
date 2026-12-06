@@ -35,17 +35,17 @@ const CAPABILITIES_OVERRIDE = {
   ],
 };
 
-const COMPLIANCE_TEXT = {
+const COMPLIANCE_BODY_TEXT = {
   'consumer-goods':
-    'Pre-Export Compliance: Partner for Packaging adaptation, Barcode & Labelling & Regulation Advice.',
+    'Packaging adaptation, Barcode & Labelling & Regulation Advice.',
   'food-beverage':
-    'Pre-Export Compliance: Partner for Packaging adaptation, Barcode & Labelling & Regulation Advice.',
+    'Packaging adaptation, Barcode & Labelling & Regulation Advice.',
   'lifestyle-home':
-    'Pre-Export Compliance Reminders: Material safety standards, eco-labeling verification, and retail-ready bilingual tags.',
+    'Material safety standards, eco-labeling verification, and retail-ready bilingual tags.',
   'electronics-tech':
-    'Pre-Export Compliance Reminders:  Electrical safety certifications and battery transport protocols.',
+    'Electrical safety certifications and battery transport protocols.',
   'health-wellness':
-    'Pre-Export Compliance Reminder:  Ingredient Compliance, cosmetic/supplement registration, and bilingual claims review.',
+    'Ingredient Compliance, cosmetic/supplement registration, and bilingual claims review.',
 };
 
 export default function Industries({ onNavigateConnect }) {
@@ -77,8 +77,8 @@ export default function Industries({ onNavigateConnect }) {
                 Core Industries We Serve
               </h2>
               <p className="text-base sm:text-lg text-[#4A5568] leading-relaxed">
-                Explore how LumoraVibe supports channel strategy, fulfillment, and paid compliance
-                reminders or specialist introductions across five consumer categories.
+                Explore how LumoraVibe supports channel strategy, fulfillment, and pre-export
+                compliance reminders across five consumer categories.
               </p>
             </div>
 
@@ -189,17 +189,12 @@ export default function Industries({ onNavigateConnect }) {
 
               <div className="rounded-2xl bg-[#F3ECE4] border border-[#B87333]/20 p-4 flex items-start gap-3">
                 <ShieldCheck className="w-5 h-5 text-[#9A5B2A] shrink-0 mt-0.5" />
-                <div className="space-y-1.5">
+                <div>
                   <p className="text-xs font-bold uppercase tracking-wider text-[#9A5B2A]">
-                    Compliance Reminders & Specialist Sourcing (Support Only)
+                    Pre-Export Compliance Reminder
                   </p>
-                  <p className="text-xs sm:text-sm text-[#1A2A3A]">
-                    {COMPLIANCE_TEXT[selectedIndustry.id] || selectedIndustry.complianceNote}
-                  </p>
-                  <p className="text-xs text-[#4A5568] leading-relaxed">
-                    We do not own or lead compliance; if paid for support, we help remind and
-                    connect relevant specialists while the brand or importer retains compliance
-                    responsibility.
+                  <p className="text-xs sm:text-sm text-[#1A2A3A] mt-0.5">
+                    {COMPLIANCE_BODY_TEXT[selectedIndustry.id] || selectedIndustry.complianceNote}
                   </p>
                 </div>
               </div>
