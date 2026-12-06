@@ -35,13 +35,13 @@ export function useReveal(threshold = 0.12) {
 export function Reveal({ children, delay = 0, className = '' }) {
   const [ref, visible] = useReveal();
 
-  return (
-    <div
-      ref={ref}
-      style={{ transitionDelay: `${delay}ms` }}
-      className={`reveal ${visible ? 'is-visible' : ''} ${className}`}
-    >
-      {children}
-    </div>
+  return React.createElement(
+  'div',
+ {
+  ref,
+      style: { transitionDelay: `${delay}ms` },
+    className: `reveal ${visible ? 'is-visible' : ''} ${className}`,
+    },
+  children
   );
 }
