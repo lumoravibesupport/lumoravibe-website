@@ -37,11 +37,11 @@ export default function Hero() {
       />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <div className="grid lg:grid-cols-12 gap-8 xl:gap-12 items-start">
           {/* Left Column: Headline, Updated Copy & 2 Styled Boxes */}
-          <div className="lg:col-span-6 space-y-6">
+          <div className="lg:col-span-7 space-y-6">
             <div className="space-y-4">
-              <h1 className="text-4xl sm:text-5xl xl:text-[3.6rem] font-bold tracking-tight leading-[1.08] text-[#1A2A3A]">
+              <h1 className="text-4xl sm:text-5xl xl:text-[3.25rem] font-bold tracking-tight leading-[1.1] text-[#1A2A3A]">
                 Elevating Commerce.{' '}
                 <span className="block text-bronze-gradient">Connecting Globally.</span>
               </h1>
@@ -56,7 +56,7 @@ export default function Hero() {
                 <p>
                   Today&apos;s shoppers are global citizens demanding unparalleled experiences,
                   exceptional value, and seamless access to international innovations. Recognizing
-                  this rapid evolution in consumer behavior, LumoraVibe provides the strategic
+                  this rapid evolution in consumer behavior, LumoraVibe</strong> provides the strategic
                   guidance, logistical power, and market placement required to make boundaryless
                   trade a reality.
                 </p>
