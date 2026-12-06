@@ -12,9 +12,9 @@ export default function FAQ() {
 
   return (
     <section id="faq" className="py-20 sm:py-28 relative">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal>
-          <div className="text-center space-y-3 mb-12">
+          <div className="max-w-2xl space-y-3 mb-12 text-left">
             <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#9A5B2A]">
               <HelpCircle className="w-3.5 h-3.5" />
               Clarity Before Launch
@@ -25,7 +25,7 @@ export default function FAQ() {
           </div>
         </Reveal>
 
-        <div className="space-y-4">
+        <div className="max-w-4xl space-y-4">
           {FAQ_ITEMS.map((item, idx) => {
             const isOpen = openId === item.id;
             const panelId = `faq-panel-${item.id}`;
