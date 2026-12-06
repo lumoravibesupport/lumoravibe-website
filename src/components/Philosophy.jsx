@@ -26,31 +26,23 @@ export default function Philosophy() {
           </div>
         </Reveal>
 
-        {/* Centerpiece Round Logo (Philosophy page only) */}
+        {/* Centerpiece Round Logo (Philosophy page only, no extra border/circle wrapper) */}
         <Reveal delay={100}>
           <div className="my-12 sm:my-16 flex justify-center">
-            <div className="relative group flex items-center justify-center">
+            <div className="relative flex items-center justify-center">
               <div
                 aria-hidden="true"
-                className={`absolute -inset-6 rounded-full blur-2xl transition-opacity duration-500 ${
+                className={`absolute -inset-6 rounded-full blur-2xl pointer-events-none transition-opacity duration-500 ${
                   activePillar === 'lumora'
-                    ? 'bg-[#B87333]/25 opacity-90'
-                    : 'bg-[#1A2A3A]/15 opacity-80'
+                    ? 'bg-[#B87333]/20 opacity-85'
+                    : 'bg-[#1A2A3A]/15 opacity-75'
                 }`}
               />
-              <div
-                className={`relative w-60 h-60 sm:w-72 sm:h-72 rounded-full overflow-hidden flex items-center justify-center bg-[#FAF8F5] border-[3px] transition-all duration-500 shadow-editorial ${
-                  activePillar === 'lumora'
-                    ? 'border-[#B87333] shadow-bronze-glow'
-                    : 'border-[#9A5B2A]'
-                }`}
-              >
-                <img
-                  src="/images/roundlogo.jpeg"
-                  alt="LumoraVibe round medallion logo"
-                  className="w-full h-full object-cover object-center"
-                />
-              </div>
+              <img
+                src="/images/roundlogo.jpeg"
+                alt="LumoraVibe round medallion logo"
+                className="relative w-60 h-60 sm:w-72 sm:h-72 rounded-full object-cover object-center"
+              />
             </div>
           </div>
         </Reveal>
