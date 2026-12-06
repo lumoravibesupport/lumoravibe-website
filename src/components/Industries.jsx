@@ -28,6 +28,11 @@ const DESCRIPTION_OVERRIDE = {
 };
 
 const CAPABILITIES_OVERRIDE = {
+  'lifestyle-home': [
+    'Tailored channel strategies aligned with target shopper needs',
+    'Dealer network exploration and partnership development',
+    'Protective packaging and multi-market fulfillment',
+  ],
   'health-wellness': [
     'High-trust pharmacy, beauty retail & digital storefronts',
     'Creator-led localized brand storytelling',
