@@ -10,14 +10,27 @@ export default function EshopView({ onBackToOverview }) {
   const [email, setEmail] = useState('');
   const [company, setCompany] = useState('');
   const [role, setRole] = useState('Brand Partner');
-  const [status, setStatus] = useState('idle'); // idle | submitting | success | error
-  const [errorMsg, setErrorMsg] = useState('');
+  const [status, setStatus] = useState('idle'); // idle | submitting | success
   const [summary, setSummary] = useState(null);
+  const [netlifySent, setNetlifySent] = useState(false);
+
+  const buildMailtoUrl = (data) => {
+    const subject = encodeURIComponent(`LumoraVibe E-Shop Coming Soon Inquiry (${data.role})`);
+    const body = encodeURIComponent(
+      [
+        'LumoraVibe E-Shop - Early Access / Coming Soon Summary',
+        '------------------------------------------------------',
+        `Email: ${data.email}`,
+        `Company / Brand: ${data.company}`,
+        `Role: ${data.role}`,
+      ].join('\n')
+    );
+    return `mailto:cs@lumora-vibe.com?subject=${subject}&body=${body}`;
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setStatus('submitting');
-    setErrorMsg('');
 
     const cleanEmail = email.trim();
     const cleanCompany = company.trim();
@@ -27,34 +40,26 @@ export default function EshopView({ onBackToOverview }) {
       role,
     };
 
-    const subject = encodeURIComponent(`LumoraVibe E-Shop Coming Soon Inquiry (${role})`);
-    const body = encodeURIComponent(
-      [
-        'LumoraVibe E-Shop - Early Access / Coming Soon Summary',
-        '------------------------------------------------------',
-        `Email: ${entrySummary.email}`,
-        `Company / Brand: ${entrySummary.company}`,
-        `Role: ${entrySummary.role}`,
-      ].join('\n')
-    );
-
+    let sentToNetlify = false;
     try {
       await submitNetlifyForm('waitlist', {
         email: cleanEmail,
         company: cleanCompany,
         role,
       });
-      setSummary(entrySummary);
-      setStatus('success');
-      setEmail('');
-      setCompany('');
+      sentToNetlify = true;
+    } catch {
+      sentToNetlify = false;
+    }
 
-      if (typeof window !== 'undefined') {
-        window.location.href = `mailto:cs@lumora-vibe.com?subject=${subject}&body=${body}`;
-      }
-    } catch (err) {
-      setStatus('error');
-      setErrorMsg(err.message || 'Unable to submit right now.');
+    setNetlifySent(sentToNetlify);
+    setSummary(entrySummary);
+    setStatus('success');
+    setEmail('');
+    setCompany('');
+
+    if (typeof window !== 'undefined') {
+      window.location.href = buildMailtoUrl(entrySummary);
     }
   };
 
@@ -116,7 +121,9 @@ export default function EshopView({ onBackToOverview }) {
                     <div>
                       <h2 className="text-lg font-bold text-[#1A2A3A]">Submission Summary</h2>
                       <p className="text-sm text-[#4A5568] mt-1">
-                        Your details have been recorded and prepared for{' '}
+                        {netlifySent
+                          ? 'Your details were submitted and prepared for '
+                          : 'Your details are ready below and opened in your mail client for '}
                         <a
                           href="mailto:cs@lumora-vibe.com"
                           className="font-semibold text-[#9A5B2A] hover:underline"
@@ -129,7 +136,10 @@ export default function EshopView({ onBackToOverview }) {
                   </div>
                   <button
                     type="button"
-                    onClick={() => setStatus('idle')}
+                    onClick={() => {
+                      setStatus('idle');
+                      setSummary(null);
+                    }}
                     className="self-start sm:self-center px-4 py-2 rounded-full bg-white text-xs font-semibold text-[#1A2A3A] border border-[#B87333]/25 hover:bg-[#FAF8F5]"
                   >
                     Submit Another
@@ -146,6 +156,15 @@ export default function EshopView({ onBackToOverview }) {
                   <p>
                     <span className="font-semibold">Interest Role:</span> {summary.role}
                   </p>
+                </div>
+
+                <div>
+                  <a
+                    href={buildMailtoUrl(summary)}
+                    className="text-xs font-semibold text-[#9A5B2A] hover:underline"
+                  >
+                    Open email to cs@lumora-vibe.com again
+                  </a>
                 </div>
               </div>
             ) : (
@@ -222,12 +241,6 @@ export default function EshopView({ onBackToOverview }) {
                     </select>
                   </div>
                 </div>
-
-                {status === 'error' && (
-                  <p className="text-xs font-medium text-red-700 bg-red-50 border border-red-200 rounded-xl px-4 py-2.5">
-                    {errorMsg}
-                  </p>
-                )}
 
                 <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
                   <p className="text-xs text-[#4A5568]">
