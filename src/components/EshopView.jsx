@@ -87,7 +87,7 @@ export default function EshopView({ onBackToOverview }) {
           <div className="max-w-3xl space-y-5">
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#1A2A3A] text-[#FAF8F5] text-xs font-semibold uppercase tracking-[0.16em]">
               <Sparkles className="w-3.5 h-3.5 text-[#B87333]" />
-              Coming Soon · Q1 2027
+              Coming Soon
             </span>
 
             <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-[#1A2A3A] leading-[1.12]">
@@ -98,9 +98,9 @@ export default function EshopView({ onBackToOverview }) {
             </h1>
 
             <p className="text-base sm:text-lg text-[#4A5568] leading-relaxed">
-              Our curated digital storefront is coming soon  —connecting
-              global shoppers and wholesale buyers directly with curated international brands and
-              cross-border fulfillment through Hong Kong.
+              Our curated digital storefront is coming soon—connecting global shoppers and wholesale
+              buyers directly with curated international brands and cross-border fulfillment through
+              Hong Kong.
             </p>
           </div>
 
