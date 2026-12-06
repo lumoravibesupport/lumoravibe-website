@@ -117,12 +117,12 @@ export default function Philosophy() {
               aria-hidden="true"
               className="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-[#B87333]/20 blur-2xl"
             />
-            <div className="relative space-y-2.5 max-w-4xl">
+            <div className="relative w-full space-y-2.5">
               <div className="inline-flex items-center gap-3 text-2xl sm:text-3xl font-bold uppercase tracking-[0.06em] text-[#B87333]">
                 <Compass className="w-7 h-7 shrink-0" />
                 <span>Boundaryless Commerce</span>
               </div>
-              <p className="text-sm sm:text-base text-[#FAF8F5]/90 leading-relaxed">
+              <p className="w-full text-sm sm:text-base text-[#FAF8F5]/90 leading-relaxed">
                 By combining institutional trade insight with modern digital agility, we create
                 transparent, resilient distribution paths for ambitious consumer brands.
               </p>
