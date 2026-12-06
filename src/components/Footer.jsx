@@ -7,12 +7,14 @@ export default function Footer({ onNavigateSection, onOpenEshop }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-8 pb-10 border-b border-[#B87333]/15">
           <div className="space-y-3">
-            <LumoraWordmark size="md" />
+            <div className="inline-flex items-baseline gap-2">
+              <LumoraWordmark size="md" />
+              <span className="text-lg sm:text-xl font-bold tracking-tight text-[#9A5B2A]">
+                International
+              </span>
+            </div>
             <p className="text-sm font-medium text-[#1A2A3A]">
               Elevating Commerce. Connecting Globally.
-            </p>
-            <p className="text-xs text-[#4A5568]">
-              LumoraVibe International · Hong Kong Free-Trade Hub
             </p>
           </div>
 
@@ -57,7 +59,7 @@ export default function Footer({ onNavigateSection, onOpenEshop }) {
               onClick={onOpenEshop}
               className="text-[#9A5B2A] font-semibold hover:text-[#1A2A3A] transition-colors"
             >
-              E-Shop (Q1 2027)
+              E-Shop: Coming Soon
             </button>
           </div>
         </div>
