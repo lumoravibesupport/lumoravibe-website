@@ -20,17 +20,32 @@ const INDUSTRY_ICONS = {
   'health-wellness': HeartHandshake,
 };
 
+const DESCRIPTION_OVERRIDE = {
+  'lifestyle-home':
+    'Practical household small utilities designed to enhance everyday living styles, identifying brands that fulfill real household needs across retail and cross-border channels.',
+  'health-wellness':
+    'Skincare, personal care, and modern wellness formulations positioned for high-trust international retail and D2C growth.',
+};
+
+const CAPABILITIES_OVERRIDE = {
+  'health-wellness': [
+    'High-trust pharmacy, beauty retail & digital storefronts',
+    'Creator-led localized brand storytelling',
+    'International import and export',
+  ],
+};
+
 const COMPLIANCE_TEXT = {
   'consumer-goods':
-    'Pre-Export Compliance Reminders: Packaging adaptation, Barcode & Labelling & Regulation Advice.',
+    'Pre-Export Compliance: Partner for Packaging adaptation, Barcode & Labelling & Regulation Advice.',
   'food-beverage':
-    'Pre-Export Compliance Reminders: Packaging adaptation, Barcode & Labelling & Regulation Advice.',
+    'Pre-Export Compliance: Partner for Packaging adaptation, Barcode & Labelling & Regulation Advice.',
   'lifestyle-home':
     'Pre-Export Compliance Reminders: Material safety standards, eco-labeling verification, and retail-ready bilingual tags.',
   'electronics-tech':
-    'Pre-Export Compliance Reminders: Electrical safety certifications and battery transport protocols.',
+    'Pre-Export Compliance Reminders:  Electrical safety certifications and battery transport protocols.',
   'health-wellness':
-    'Pre-Export Compliance Reminders: Formulation/ingredient screening, cosmetic/supplement registration, and bilingual claims review.',
+    'Pre-Export Compliance Reminder:  Ingredient Compliance, cosmetic/supplement registration, and bilingual claims review.',
 };
 
 export default function Industries({ onNavigateConnect }) {
@@ -44,6 +59,10 @@ export default function Industries({ onNavigateConnect }) {
     if (ind.id === 'health-wellness') return 'Health and Wellness';
     return ind.title;
   };
+
+  const getSummary = (ind) => DESCRIPTION_OVERRIDE[ind.id] || ind.summary;
+
+  const getCapabilities = (ind) => CAPABILITIES_OVERRIDE[ind.id] || ind.capabilities;
 
   return (
     <section id="industries" className="py-20 sm:py-28 bg-[#F3ECE4]/55 border-y border-[#B87333]/15">
@@ -118,7 +137,7 @@ export default function Industries({ onNavigateConnect }) {
                       <h3 className="text-base sm:text-lg font-bold text-[#1A2A3A] truncate">
                         {getTitle(ind)}
                       </h3>
-                      <p className="text-xs text-[#4A5568] mt-0.5 line-clamp-1">{ind.summary}</p>
+                      <p className="text-xs text-[#4A5568] mt-0.5 line-clamp-1">{getSummary(ind)}</p>
                     </div>
 
                     <ArrowRight
@@ -151,7 +170,7 @@ export default function Industries({ onNavigateConnect }) {
               </div>
 
               <p className="text-sm sm:text-base text-[#4A5568] leading-relaxed">
-                {selectedIndustry.summary}
+                {getSummary(selectedIndustry)}
               </p>
 
               <div className="space-y-3 pt-2">
@@ -159,7 +178,7 @@ export default function Industries({ onNavigateConnect }) {
                   Commercial & Distribution Pathways
                 </p>
                 <ul className="space-y-2.5">
-                  {selectedIndustry.capabilities.map((cap) => (
+                  {getCapabilities(selectedIndustry).map((cap) => (
                     <li key={cap} className="flex items-start gap-2.5 text-sm text-[#1A2A3A]">
                       <CheckCircle2 className="w-4 h-4 text-[#B87333] shrink-0 mt-0.5" />
                       <span>{cap}</span>
